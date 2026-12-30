@@ -3,7 +3,7 @@
 <script type="module">
 const out=document.getElementById('out');
 const W=(m)=>{out.textContent += "\n"+m;};
-window.onerror=(m,s,l,c,e)=>{W('ONERROR '+(e&&e.message?e.message:String(m))+' @'+String(s||'').slice(-40)+':'+l+':'+c); try{W('STACK '+(e&&e.error&&e.error.stack?e.error.stack:'(nostack '+(e&&e.error?Object.prototype.toString.call(e.error):'?')+')'));}catch(x){} try{if(window.__dwlog)W('---LOG---\n'+window.__dwlog.join('\n'));}catch(x){}};
+window.onerror=(m,s,l,c,e)=>{W('ONERROR '+(e&&e.message?e.message:String(m))+' @'+String(s||'').slice(-40)+':'+l+':'+c); try{if(window.__dwlog)W('---LOG---\n'+window.__dwlog.join('\n'));}catch(x){}};
 window.addEventListener('unhandledrejection',(e)=>{W('UNHANDLED '+(e.reason&&e.reason.message?e.reason.message:e.reason));});
 try {
   const qs=new URLSearchParams(location.search);
